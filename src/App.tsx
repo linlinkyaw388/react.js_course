@@ -6,6 +6,12 @@ import StateTest from "./components/StateTest";
 import TextForm from "./components/TextForm";
 import { Timer } from "./components/Timer";
 import { ThemeProvider } from "./context/ThemeContext";
+import AboutPage from "./pages/AboutPage";
+import HomePage from "./pages/HomePage";
+import MainLayout from "./layouts/MainLayout";
+import UserPage from "./pages/UserPage";
+import { userLoader } from "./loaders/userLoader";
+import { searchUserAction } from "./actions/search-user-action";
 
 
 
@@ -14,8 +20,26 @@ function App() {
   const router = createBrowserRouter([
     {
       path : '/',
-      element : <p>Hello react router v7</p>
-    }
+      element : <MainLayout/>,
+      children : [
+        {
+          
+          index : true,
+          element : <HomePage/>
+        },
+        {
+          path : '/about',
+          element : <AboutPage/>
+        },
+        {
+          path : '/user',
+          element : <UserPage/>,
+          loader : userLoader,
+          action : searchUserAction,
+        }
+            
+          ]
+        }
   ])
 
   const name = 'Louis';

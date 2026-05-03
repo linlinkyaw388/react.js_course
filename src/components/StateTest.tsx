@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import Header from "./Header";
 import { useFetch } from "../hooks/useFetch";
 
-interface User {
+export interface User {
     id : number;
     name : string;
     email : string;

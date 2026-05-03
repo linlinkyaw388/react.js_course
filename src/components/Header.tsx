@@ -1,24 +1,16 @@
-import Button from "./Button";
+import { Link, NavLink } from "react-router"
 
-interface HeaderProps{
-    username?:string;
-    point: number
-}
-
-
-function Header({username ,point}:HeaderProps) {
+function Header() {
   return (
     <header>
         <h2>React App</h2>
-        <p>React Intro</p>
-        {username ? <p>username - {username}</p> :  <p>username not found</p> }
-        {username && <p>username - {username}</p>}
-        <p>HeaderText : {username}</p>
-        <Button/>
-
-        <p>current point - {point}</p>
-
-
+        <Link to={'/'}>Home</Link>
+        <Link to={'/about'}>About</Link>
+        <NavLink className={({isActive}) => (isActive ? "text-red-700" : '')} to={'/'}>
+            NavLink Home 
+        </NavLink>
+        <Link to={'/user'}>Users</Link>
+        
     </header>
   )
 }
