@@ -12,6 +12,7 @@ import MainLayout from "./layouts/MainLayout";
 import UserPage from "./pages/UserPage";
 import { userLoader } from "./loaders/userLoader";
 import { searchUserAction } from "./actions/search-user-action";
+import Infopage from "./pages/Infopage";
 
 
 
@@ -36,6 +37,11 @@ function App() {
           element : <UserPage/>,
           loader : userLoader,
           action : searchUserAction,
+        },
+        {
+            // dynamic ဝင်လာမယ့် အရာတွေ
+          path : '/user/:id',
+          element : <Infopage/>,
         }
             
           ]
